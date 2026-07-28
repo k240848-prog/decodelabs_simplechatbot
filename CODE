@@ -1,0 +1,114 @@
+"""
+Project 1: Rule-Based AI Chatbot
+"""
+
+
+RESPONSES = {
+    "hello": "Hello! How can I help you today?",
+    "hi": "Hi there! What would you like to ask?",
+    "hey": "Hey! How can I assist you?",
+
+    "how are you": "I am doing great. Thanks for asking!",
+    "what is your name": "My name is DecodeBot.",
+    "who are you": "I am a simple rule-based chatbot.",
+
+    "what can you do": (
+        "I can answer predefined questions and provide basic assistance."
+    ),
+
+    "what is artificial intelligence": (
+        "Artificial Intelligence allows computers to perform tasks "
+        "that normally require human intelligence."
+    ),
+
+    "what is a rule based chatbot": (
+        "A rule-based chatbot uses predefined questions and answers."
+    ),
+
+    "what is project 1": (
+        "Project 1 is a rule-based AI chatbot built using Python."
+    ),
+
+    "help": (
+        "You can ask:\n"
+        "- What is your name?\n"
+        "- How are you?\n"
+        "- What can you do?\n"
+        "- What is artificial intelligence?\n"
+        "- What is a rule based chatbot?\n"
+        "- What is project 1?"
+    ),
+
+    "thanks": "You're welcome!",
+    "thank you": "You're welcome! I am happy to help.",
+}
+
+
+EXIT_COMMANDS = {
+    "exit",
+    "quit",
+    "bye",
+    "goodbye",
+    "close",
+}
+
+
+def clean_input(user_input: str) -> str:
+    """Convert input to lowercase and remove extra spaces."""
+    return user_input.lower().strip()
+
+
+def get_response(user_input: str) -> str:
+    """Return a stored response or a fallback response."""
+    return RESPONSES.get(
+        user_input,
+        (
+            "I do not understand that yet. "
+            "Type 'help' to see available questions."
+        ),
+    )
+
+
+def display_welcome_message() -> None:
+    """Display the chatbot introduction."""
+    print("=" * 60)
+    print("             RULE-BASED AI CHATBOT")
+    print("=" * 60)
+    print("Bot: Hello! My name is DecodeBot.")
+    print("Bot: Type 'help' to see what you can ask.")
+    print("Bot: Type 'exit' to close the chatbot.")
+    print("=" * 60)
+
+
+def run_chatbot() -> None:
+    """Run the chatbot until the user enters an exit command."""
+
+    display_welcome_message()
+
+    while True:
+        try:
+            raw_input = input("\nYou: ")
+            user_input = clean_input(raw_input)
+
+            if not user_input:
+                print("Bot: Please enter a message.")
+                continue
+
+            if user_input in EXIT_COMMANDS:
+                print("Bot: Goodbye! Thank you for using DecodeBot.")
+                break
+
+            response = get_response(user_input)
+            print(f"Bot: {response}")
+
+        except KeyboardInterrupt:
+            print("\nBot: Chatbot closed. Goodbye!")
+            break
+
+        except EOFError:
+            print("\nBot: Input session ended. Goodbye!")
+            break
+
+
+if __name__ == "__main__":
+    run_chatbot()
